@@ -689,18 +689,18 @@ export default function App() {
             </div>
           </div>
 
-          <div className="overflow-x-auto -mx-3 sm:mx-0">
+          <div className="overflow-x-auto -mx-1 sm:-mx-3">
             <div className="inline-block min-w-full align-middle">
               <div className="overflow-hidden border-b border-gray-200 sm:rounded-xl shadow-md">
-                <table className="min-w-full divide-y divide-gray-200">
+                <table className="min-w-full divide-y divide-gray-200 table-fixed sm:table-auto">
                   <thead className="bg-gray-50">
                     <tr className="text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                      <th className="px-2 py-2">Date</th>
-                      <th className="px-2 py-2">Amount</th>
+                      <th className="w-20 sm:w-auto px-1 sm:px-2 py-2">Date</th>
+                      <th className="w-24 sm:w-auto px-1 sm:px-2 py-2">Amount</th>
                       <th className="hidden sm:table-cell px-4 py-2">Order ID</th>
                       <th className="hidden sm:table-cell px-4 py-2">Payment ID</th>
-                      <th className="px-2 py-2">Method</th>
-                      <th className="px-2 py-2">Qty</th>
+                      <th className="w-16 sm:w-auto px-1 sm:px-2 py-2">Method</th>
+                      <th className="w-12 sm:w-auto px-1 sm:px-2 py-2">Qty</th>
                       <th className="hidden sm:table-cell px-4 py-2">Status</th>
                       <th className="hidden sm:table-cell px-4 py-2">Voucher</th>
                     </tr>
@@ -710,13 +710,13 @@ export default function App() {
                       .sort((a, b) => new Date(b.date) - new Date(a.date))
                       .map((expense, index) => (
                         <tr key={expense.orderId} className={index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
-                          <td className="px-2 py-2 whitespace-nowrap">
-                            <div className="flex flex-col text-xs">
+                          <td className="px-1 sm:px-2 py-2 whitespace-nowrap">
+                            <div className="flex flex-col text-[10px] sm:text-xs">
                               <span className="font-medium">{format(parseISO(expense.date), 'dd MMM')}</span>
                               <span className="text-gray-500">{format(parseISO(expense.date), 'HH:mm')}</span>
                             </div>
                           </td>
-                          <td className="px-2 py-2 whitespace-nowrap text-xs">
+                          <td className="px-1 sm:px-2 py-2 whitespace-nowrap text-[10px] sm:text-xs">
                             <span className={`font-medium ${expense.amount > 1000 ? 'text-red-600' : 'text-green-600'}`}>
                               {currencyFormatter(expense.amount)}
                             </span>
@@ -727,10 +727,10 @@ export default function App() {
                           <td className="hidden sm:table-cell px-4 py-2 whitespace-nowrap text-xs text-gray-500">
                             {expense.paymentId}
                           </td>
-                          <td className="px-2 py-2 whitespace-nowrap text-xs text-gray-900 capitalize">
+                          <td className="px-1 sm:px-2 py-2 whitespace-nowrap text-[10px] sm:text-xs text-gray-900 capitalize">
                             {expense.paymentMethod.replace(/_/g, ' ').split(' ')[0]}
                           </td>
-                          <td className="px-2 py-2 whitespace-nowrap text-xs text-gray-900 text-center">
+                          <td className="px-1 sm:px-2 py-2 whitespace-nowrap text-[10px] sm:text-xs text-gray-900 text-center">
                             {expense.quantity}
                           </td>
                           <td className="hidden sm:table-cell px-4 py-2 whitespace-nowrap">
